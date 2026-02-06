@@ -1,0 +1,146 @@
+---
+title: "Mart_Data"
+author: "Utsah_Pradhan"
+date: "2026-02-06"
+output:
+  html_document: default
+  pdf_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+# Mart Data and Diamonds data in R
+#This report explores relationships in retail sales data and demonstrates visualization techniques using the built-in diamonds dataset.
+
+## Part 1: Diamonds Dataset Visualization
+```{r}
+#using ggplot library
+library(ggplot2)
+#using prebuilt diamonds dataset and displaying it
+data(diamonds)
+#checking data types
+str(diamonds)
+```
+
+```{r}
+#showing realationship between carat and price (geom_point)
+ggplot(diamonds, aes(x = carat, y = price)) +
+  geom_point(alpha = 0.2) +
+  labs(title = "Price vs Carat", x = "Carat", y = "Price (USD)") +
+  theme_minimal()
+```
+
+```{r}
+#with color
+ggplot(diamonds, aes(x = carat, y = price, color = color)) +
+  geom_point(alpha = 0.25) +
+  scale_color_brewer(palette = "Spectral") +
+  labs(title = "Price vs Carat (Colored by Color Grade)",
+       x = "Carat", y = "Price (USD)", color = "Color") +
+  theme_minimal()
+```
+
+```{r}
+ggplot(diamonds, aes(x = carat, y = price)) +
+  geom_point(alpha = 0.2) +
+  facet_wrap(~ clarity) +
+  labs(title = "Price vs Carat by Clarity (Small Multiples)",
+       x = "Carat", y = "Price (USD)") +
+  theme_minimal()
+```
+
+```{r}
+#showing realationship between cut and price (geom_boxplot)
+ggplot(diamonds, aes(x = cut, y = price)) +
+  geom_boxplot() +
+  labs(title = "Price by Cut", x = "Cut", y = "Price (USD)") +
+  theme_minimal()
+```
+
+```{r}
+#Log10 Price Scale + Trend)
+ggplot(diamonds, aes(x = carat, y = price)) +
+  geom_point(alpha = 0.15) +
+  geom_smooth(se = FALSE) +
+  scale_y_log10() +
+  labs(title = "Price vs Carat (Log Price Scale + Trend)",
+       x = "Carat", y = "Price (log10 scale)") +
+  theme_minimal()
+```
+
+```{r}
+#Visualization for Mart Datasset begin
+#loading libraries
+library(readxl)
+library(dplyr)
+```
+
+```{r}
+#reading excel file
+df <- read_excel("Mart_Cleaned.xlsx")
+str(df)
+```
+
+```{r}
+#Distribution of Item MRP
+ggplot(df, aes(x = Item_MRP)) +
+  geom_histogram(bins = 40, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of Item MRP",
+    x = "Item MRP",
+    y = "Count"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#MRP by outlet type
+ggplot(df, aes(x = Outlet_Type, y = Item_MRP)) +
+  geom_boxplot(fill = "lightgray") +
+  labs(
+    title = "Item MRP by Outlet Type",
+    x = "Outlet Type",
+    y = "Item MRP"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#MRP vs Visibility, colored by Outlet_Size
+ggplot(df, aes(x = Item_Visibility, y = Item_MRP, color = Outlet_Size)) +
+  geom_point(alpha = 0.5) +
+  labs(
+    title = "Item Visibility vs MRP by Outlet Size",
+    x = "Item Visibility",
+    y = "Item MRP",
+    color = "Outlet Size"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#Same relationship across location types
+ggplot(df, aes(x = Item_Visibility, y = Item_MRP)) +
+  geom_point(alpha = 0.4) +
+  facet_wrap(~ Outlet_Location_Type) +
+  labs(
+    title = "Item Visibility vs MRP by Outlet Location Type",
+    x = "Item Visibility",
+    y = "Item MRP"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#Log scale on MRP
+ggplot(df, aes(x = Item_Visibility, y = Item_MRP)) +
+  geom_point(alpha = 0.4) +
+  scale_y_log10() +
+  labs(
+    title = "Item Visibility vs MRP (Log Scale)",
+    x = "Item Visibility",
+    y = "Item MRP (log10 scale)"
+  ) +
+  theme_minimal()
+```
